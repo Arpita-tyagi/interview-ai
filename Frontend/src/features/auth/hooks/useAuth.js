@@ -29,7 +29,8 @@ export const useAuth = () => {
  const data = await register({username, email, password })
     setUser(data.user)
     }catch(err){
-
+      console.error("Failed to Register", err)
+      throw err
     }finally{
           setLoading(false)
     }
@@ -44,13 +45,24 @@ export const useAuth = () => {
     const data = await logout()
     setUser(null)
     }catch(err){
-
+      console.log("error occerred", err)
+      throw err
     }
 finally{
   setLoading(false)
 }
   
   }
+
+  useEffect(() => {
+    const getAndSetUser = async() => {
+      const data = await getMe()
+      setUser(data.user)
+      setLoading(false)
+    }
+
+    getAndSetUser()
+  },[])
 
  
   return {user, loading, handleRegister, handleLogin, handleLogout}

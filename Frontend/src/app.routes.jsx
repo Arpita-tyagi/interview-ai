@@ -2,6 +2,7 @@ import {createBrowserRouter} from "react-router";
 import Register from "./features/auth/pages/Register";
 import Login from "./features/auth/pages/Login";
 import Protected from "./features/auth/pages/components/protected";
+import Home from "./features/interview/pages/home";
 
 
 
@@ -16,6 +17,6 @@ export const router = createBrowserRouter([
   },
   {
     path: "/",
-    element: <Protected><h1>Resume analyze krne se naukri nhi lgti guru!!</h1></Protected>
+    element: <Protected><Home/></Protected>
   }
 ])
